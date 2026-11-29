@@ -1,7 +1,0 @@
-name = "secret-santa-2026"
-compatibility_date = "2026-01-01"
-pages_build_output_dir = "public"
-
-# Si tu déploies via le dashboard Cloudflare Pages + GitHub,
-# lie ta base D1 dans Settings > Functions > D1 database bindings
-# avec le nom de variable : DB
