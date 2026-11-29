@@ -205,9 +205,9 @@
     if (n === 0) {
       participantCountPill.textContent = "🎄 Aucun participant inscrit pour le moment";
     } else if (n === 1) {
-      participantCountPill.textContent = "🎄 1 participant inscrit";
+      participantCountPill.textContent = "🎄 Déjà 1 participant inscrit !";
     } else {
-      participantCountPill.textContent = `🎄 ${n} participants inscrits`;
+      participantCountPill.textContent = `🎄 Déjà ${n} participants inscrits !`;
     }
   }
 

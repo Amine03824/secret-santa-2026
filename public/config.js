@@ -25,13 +25,13 @@ window.EVENT_CONFIG = {
   // Ajoute, modifie ou supprime les éléments de cette liste !
   // Laisse url: "" si tu ne veux pas de lien cliquable.
   // ============================================================
-const giftIdeas = [
+giftIdeas : [
   {
     icon: "♻️",
     title: "Trouvailles seconde main",
     description: "Vaisselle rétro, livres, petits objets déco uniques et solidaires à tout petit prix.",
     siteName: "Emmaüs",
-    url: "https://emmaus-france.org/",
+    url: "https://emmaus-france.org/acheter/",
   },
   {
     icon: "🏷️",
