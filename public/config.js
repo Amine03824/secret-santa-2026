@@ -5,7 +5,7 @@
 
 window.EVENT_CONFIG = {
   title: "Simplon Secret Santa 2026 🎁",
-  subtitle: "SELECT * FROM t_cadeaux",
+  subtitle: "SELECT * FROM t_cadeaux;",
 
   // Dates au format ISO avec fuseau horaire de Paris (+01:00 en décembre)
   drawDateISO: "2026-12-04T10:00:00+01:00",
