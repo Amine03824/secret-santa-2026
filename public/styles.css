@@ -1,32 +1,35 @@
 /* =========================================================
-   Secret Santa 2026 — Cozy Animal Crossing–Esque Christmas
+   Secret Santa 2026 — Noël Chaleureux (Rouge, Or & Sapin)
    ========================================================= */
 
 :root {
-  --sky-top: #cfe9f5;
-  --sky-mid: #e8f5fa;
-  --sky-bottom: #f4faf5;
+  --bg-red-top: #5c1018;
+  --bg-red-mid: #7d1923;
+  --bg-red-bottom: #3e0b11;
 
-  --cream: #fffdf5;
-  --cream-soft: #faf3e1;
-  --cream-inset: #f4ead2;
+  --cream: #fffcf3;
+  --cream-soft: #fbf2de;
+  --cream-inset: #f2e2c2;
 
-  --border-wood: #dec8a4;
-  --shadow-wood: #ccb289;
-  --ink: #4b382a;
-  --ink-soft: #7b6451;
+  --border-gold: #dca743;
+  --shadow-gold: #a9761c;
+  --border-wood: #d8b578;
+  --shadow-wood: #b08846;
 
-  --pine: #4d9070;
-  --pine-dark: #387256;
-  --pine-light: #e3f4ea;
+  --ink: #3f261b;
+  --ink-soft: #755342;
 
-  --berry: #de5d5d;
-  --berry-dark: #bd4444;
-  --berry-light: #fdeaea;
+  --pine: #1f6b47;
+  --pine-dark: #134a30;
+  --pine-light: #e2f5ea;
 
-  --gold: #f2be49;
-  --gold-dark: #d19b28;
-  --gold-light: #fff6dc;
+  --berry: #c9262c;
+  --berry-dark: #8f161b;
+  --berry-light: #fde8e8;
+
+  --gold: #f4be41;
+  --gold-dark: #b88112;
+  --gold-light: #fff4d1;
 
   --radius-card: 28px;
   --radius-pill: 999px;
@@ -44,7 +47,11 @@ body {
   min-height: 100%;
   font-family: "Nunito", system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-bottom) 100%);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(244, 190, 65, 0.24) 0%, rgba(244, 190, 65, 0) 52%),
+    radial-gradient(circle at 15% 30%, rgba(31, 107, 71, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 85% 65%, rgba(31, 107, 71, 0.24) 0%, transparent 45%),
+    linear-gradient(180deg, var(--bg-red-top) 0%, var(--bg-red-mid) 48%, var(--bg-red-bottom) 100%);
   background-attachment: fixed;
   overflow-x: hidden;
 }
@@ -59,7 +66,7 @@ button,
   font-family: "Fredoka", "Nunito", sans-serif;
 }
 
-/* --- Subtle Falling Snow --- */
+/* --- Visible Cozy Falling Snow --- */
 .snow-layer {
   position: fixed;
   inset: 0;
@@ -68,28 +75,62 @@ button,
   overflow: hidden;
 }
 
+/* Couche bonus de petits flocons lointains en CSS pur */
+.snow-layer::before {
+  content: "";
+  position: absolute;
+  inset: -100vh 0 0 0;
+  background-image:
+    radial-gradient(2.5px 2.5px at 8% 12%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 22% 48%, rgba(255, 250, 235, 0.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 38% 24%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(4px 4px at 54% 68%, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
+    radial-gradient(3px 3px at 71% 18%, rgba(255, 248, 225, 0.9) 50%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 86% 52%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 93% 82%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(3px 3px at 14% 84%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(4px 4px at 46% 90%, rgba(255, 252, 240, 0.9) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 66% 76%, rgba(255, 255, 255, 0.8) 50%, transparent 100%);
+  background-size: 420px 420px;
+  animation: snowBackdrop 16s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes snowBackdrop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(30px, 420px, 0);
+  }
+}
+
 .snowflake {
   position: absolute;
-  top: -12px;
+  top: -16px;
+  min-width: 6px;
+  min-height: 6px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  background: radial-gradient(circle, #ffffff 45%, rgba(255, 250, 235, 0.7) 100%);
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.95),
+    0 0 16px rgba(255, 235, 190, 0.55);
   animation: snowFall linear infinite;
 }
 
 @keyframes snowFall {
   0% {
-    transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -14px, 0) scale(0.9);
     opacity: 0;
   }
-  10% {
-    opacity: 0.9;
+  8% {
+    opacity: 1;
   }
-  90% {
-    opacity: 0.85;
+  92% {
+    opacity: 0.95;
   }
   100% {
-    transform: translate3d(var(--drift, 24px), 105vh, 0);
+    transform: translate3d(var(--drift, 32px), 106vh, 0) scale(1.15);
     opacity: 0;
   }
 }
@@ -100,13 +141,13 @@ button,
   z-index: 1;
   max-width: 820px;
   margin: 0 auto;
-  padding: 26px 18px 80px;
+  padding: 28px 18px 88px;
 }
 
 /* --- Hero Header --- */
 .hero {
   text-align: center;
-  margin-bottom: 26px;
+  margin-bottom: 30px;
 }
 
 .hero-emblem {
@@ -114,30 +155,33 @@ button,
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--cream);
-  border: 3px solid var(--border-wood);
-  box-shadow: 0 5px 0 var(--shadow-wood);
+  background: var(--gold-light);
+  border: 3px solid var(--border-gold);
+  box-shadow: 0 5px 0 var(--shadow-gold);
   border-radius: var(--radius-pill);
   padding: 7px 18px;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--pine-dark);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2rem, 5.5vw, 3rem);
-  color: var(--ink);
-  letter-spacing: 0.01em;
-  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85);
+  font-size: clamp(2.1rem, 5.8vw, 3.2rem);
+  color: #fffaf0;
+  letter-spacing: 0.015em;
+  text-shadow:
+    0 4px 0 #450b11,
+    0 0 24px rgba(244, 190, 65, 0.45);
 }
 
 .hero-subtitle {
-  margin: 6px 0 14px;
-  font-size: 1.05rem;
+  margin: 8px 0 16px;
+  font-size: 1.08rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: #fce4b3;
+  text-shadow: 0 2px 4px rgba(45, 7, 11, 0.65);
 }
 
 .participant-pill {
@@ -145,30 +189,32 @@ button,
   align-items: center;
   gap: 8px;
   background: var(--pine);
-  color: #fff;
-  border: 3px solid var(--pine-dark);
-  box-shadow: 0 4px 0 var(--pine-dark);
+  color: #fffdf5;
+  border: 3px solid var(--gold);
+  box-shadow: 0 4px 0 var(--pine-dark), 0 8px 18px rgba(0, 0, 0, 0.25);
   border-radius: var(--radius-pill);
-  padding: 7px 18px;
+  padding: 8px 20px;
   font-family: "Fredoka", sans-serif;
   font-size: 0.98rem;
   font-weight: 600;
 }
 
-/* --- Dialogue-Style Cards (Animal Crossing feel) --- */
+/* --- Dialogue-Style Cards (Animal Crossing Christmas) --- */
 .ac-card {
   position: relative;
   background: var(--cream);
-  border: 3.5px solid var(--border-wood);
+  border: 3.5px solid var(--border-gold);
   border-radius: var(--radius-card);
-  box-shadow: 0 7px 0 var(--shadow-wood), 0 14px 28px rgba(75, 56, 42, 0.08);
-  padding: 30px 24px 24px;
-  margin-bottom: 28px;
+  box-shadow:
+    0 7px 0 var(--shadow-gold),
+    0 18px 34px rgba(34, 5, 9, 0.34);
+  padding: 32px 24px 24px;
+  margin-bottom: 30px;
 }
 
 .badge-pill {
   position: absolute;
-  top: -18px;
+  top: -19px;
   left: 22px;
   display: inline-flex;
   align-items: center;
@@ -195,7 +241,7 @@ button,
 }
 
 .badge-gold {
-  background: var(--gold);
+  background: linear-gradient(180deg, #fad165 0%, var(--gold) 100%);
   color: var(--ink);
   border: 3px solid var(--gold-dark);
   box-shadow: 0 3px 0 var(--gold-dark);
@@ -205,17 +251,19 @@ button,
 .countdowns-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 28px;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 .countdown-card {
   position: relative;
   background: var(--cream);
-  border: 3.5px solid var(--border-wood);
+  border: 3.5px solid var(--border-gold);
   border-radius: var(--radius-card);
-  box-shadow: 0 7px 0 var(--shadow-wood), 0 12px 24px rgba(75, 56, 42, 0.07);
-  padding: 28px 18px 20px;
+  box-shadow:
+    0 7px 0 var(--shadow-gold),
+    0 16px 30px rgba(34, 5, 9, 0.32);
+  padding: 30px 18px 20px;
   text-align: center;
 }
 
@@ -234,7 +282,7 @@ button,
 
 .countdown-tile {
   background: var(--cream-soft);
-  border: 2.5px solid var(--border-wood);
+  border: 2.5px solid var(--border-gold);
   border-radius: 16px;
   padding: 10px 4px 8px;
 }
@@ -244,7 +292,7 @@ button,
   font-size: 1.55rem;
   font-weight: 700;
   line-height: 1.05;
-  color: var(--ink);
+  color: var(--berry-dark);
 }
 
 .countdown-lbl {
@@ -254,7 +302,7 @@ button,
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--ink-soft);
+  color: var(--pine-dark);
 }
 
 .countdown-done-banner {
@@ -279,7 +327,7 @@ button,
   background: var(--cream-soft);
   border: 2.5px solid var(--border-wood);
   border-radius: 20px;
-  padding: 14px 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -290,7 +338,7 @@ button,
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--ink-soft);
+  color: var(--pine-dark);
 }
 
 .info-value {
@@ -303,7 +351,7 @@ button,
 .info-rule {
   margin: 14px 0 0;
   background: var(--gold-light);
-  border: 2px dashed var(--gold-dark);
+  border: 2.5px dashed var(--gold-dark);
   border-radius: 16px;
   padding: 11px 14px;
   font-size: 0.94rem;
@@ -337,7 +385,7 @@ button,
 
 .mode-tab.active {
   background: var(--cream);
-  color: var(--ink);
+  color: var(--berry-dark);
   box-shadow: 0 3px 0 var(--shadow-wood);
 }
 
@@ -351,7 +399,7 @@ button,
   padding: 10px 14px;
   border-radius: 16px;
   background: var(--berry-light);
-  border: 2px solid #f0b5b5;
+  border: 2px solid #eba5a5;
   color: var(--berry-dark);
   font-weight: 700;
   font-size: 0.94rem;
@@ -390,7 +438,7 @@ button,
 
 .text-input:focus {
   border-color: var(--pine);
-  box-shadow: 0 0 0 4px rgba(77, 144, 112, 0.18);
+  box-shadow: 0 0 0 4px rgba(31, 107, 71, 0.2);
 }
 
 .pin-header {
@@ -413,15 +461,15 @@ button,
 
 .pin-toggle-btn:hover {
   color: var(--ink);
-  border-color: var(--shadow-wood);
+  border-color: var(--border-gold);
 }
 
 .pin-pad-shell {
   background: var(--cream-soft);
-  border: 3px solid var(--border-wood);
+  border: 3px solid var(--border-gold);
   border-radius: 24px;
   padding: 16px 16px 18px;
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.75);
   margin-bottom: 18px;
 }
 
@@ -455,7 +503,7 @@ button,
 
 .pin-slot.active {
   border-color: var(--gold-dark);
-  box-shadow: 0 0 0 3px rgba(242, 190, 73, 0.25);
+  box-shadow: 0 0 0 3px rgba(244, 190, 65, 0.35);
 }
 
 .keypad-grid {
@@ -480,7 +528,7 @@ button,
 }
 
 .keypad-btn:hover {
-  background: #fffcf4;
+  background: var(--gold-light);
 }
 
 .keypad-btn:active,
@@ -509,7 +557,7 @@ button,
   padding: 14px 20px;
   border-radius: 20px;
   border: 3px solid var(--pine-dark);
-  background: var(--pine);
+  background: linear-gradient(180deg, #277d54 0%, var(--pine) 100%);
   color: #fff;
   font-size: 1.15rem;
   font-weight: 600;
@@ -519,7 +567,7 @@ button,
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.05);
+  filter: brightness(1.07);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -533,7 +581,7 @@ button,
 }
 
 .btn-berry {
-  background: var(--berry);
+  background: linear-gradient(180deg, #dc343a 0%, var(--berry) 100%);
   border-color: var(--berry-dark);
   box-shadow: 0 5px 0 var(--berry-dark);
 }
@@ -549,18 +597,18 @@ button,
   gap: 6px;
   padding: 10px 18px;
   border-radius: 16px;
-  border: 2.5px solid var(--border-wood);
-  background: var(--cream-soft);
+  border: 2.5px solid var(--border-gold);
+  background: var(--gold-light);
   color: var(--ink);
   font-size: 0.96rem;
   font-weight: 600;
-  box-shadow: 0 3px 0 var(--shadow-wood);
+  box-shadow: 0 3px 0 var(--shadow-gold);
   cursor: pointer;
 }
 
 .btn-secondary:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--shadow-wood);
+  box-shadow: 0 1px 0 var(--shadow-gold);
 }
 
 .feedback-msg {
@@ -574,13 +622,13 @@ button,
 
 .feedback-msg.error {
   background: var(--berry-light);
-  border: 2px solid #f0b5b5;
+  border: 2px solid #eba5a5;
   color: var(--berry-dark);
 }
 
 .feedback-msg.success {
   background: var(--pine-light);
-  border: 2px solid #a5d6be;
+  border: 2px solid #96d1b2;
   color: var(--pine-dark);
 }
 
@@ -622,17 +670,18 @@ button,
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  background: var(--cream-soft);
+  background: var(--gold-light);
   border: 3px dashed var(--berry);
   border-radius: 26px;
   padding: 24px 32px;
   cursor: pointer;
   color: var(--ink);
-  transition: transform 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .gift-box-btn:hover {
   transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(201, 38, 44, 0.15);
 }
 
 .gift-emoji {
@@ -651,7 +700,7 @@ button,
 }
 
 .reveal-card {
-  background: linear-gradient(180deg, #fffdf5 0%, #fff4db 100%);
+  background: linear-gradient(180deg, #fffdf5 0%, #ffefc2 100%);
   border: 3.5px solid var(--gold-dark);
   border-radius: 24px;
   padding: 24px 20px;
@@ -673,7 +722,7 @@ button,
 .reveal-label {
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--ink-soft);
+  color: var(--pine-dark);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -717,12 +766,13 @@ button,
   padding: 16px;
   text-decoration: none;
   color: var(--ink);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
 }
 
 a.idea-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--shadow-wood);
+  border-color: var(--border-gold);
+  box-shadow: 0 5px 0 var(--shadow-gold);
 }
 
 .idea-top {
@@ -758,8 +808,8 @@ a.idea-card:hover {
   align-items: center;
   gap: 4px;
   align-self: flex-start;
-  background: var(--cream);
-  border: 2px solid var(--border-wood);
+  background: var(--pine-light);
+  border: 2px solid var(--pine);
   border-radius: var(--radius-pill);
   padding: 3px 11px;
   font-family: "Fredoka", sans-serif;
@@ -777,16 +827,29 @@ a.idea-card:hover {
 /* --- Footer --- */
 .site-footer {
   text-align: center;
-  margin-top: 12px;
-  font-size: 0.88rem;
+  margin-top: 16px;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: #fce4b3;
+  display: flex;
+  justify-content: center;
+}
+
+.site-footer > * {
+  background: rgba(54, 9, 14, 0.72);
+  border: 2px solid rgba(220, 167, 67, 0.55);
+  border-radius: var(--radius-pill);
+  padding: 7px 18px;
 }
 
 .site-footer a {
-  color: var(--pine-dark);
+  color: #ffe28a;
   text-decoration: none;
-  border-bottom: 2px dotted var(--pine);
+  border-bottom: 2px dotted var(--gold);
+}
+
+.site-footer a:hover {
+  color: #ffffff;
 }
 
 /* --- Admin Table / List --- */
@@ -872,7 +935,8 @@ a.idea-card:hover {
   height: 110px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.9;
+  opacity: 0.92;
+  filter: drop-shadow(0 -6px 16px rgba(255, 240, 200, 0.25));
 }
 
 /* --- Responsive --- */
