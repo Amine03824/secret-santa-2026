@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administration — Secret Santa 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-wrap">
+      <header class="hero">
+        <div class="hero-emblem">🛡️ Sans spoiler</div>
+        <h1>Espace organisateur</h1>
+        <p class="hero-subtitle">
+          Gère les participants et lance le tirage au sort en un clic (les
+          attributions restent totalement secrètes).
+        </p>
+      </header>
+
+      <!-- Connexion Admin -->
+      <section id="admin-login-card" class="ac-card" style="max-width: 480px; margin: 0 auto 28px">
+        <span class="badge-pill badge-pine">🔑 Connexion</span>
+        <form id="admin-login-form">
+          <label class="field-label" for="admin-password-input">
+            Mot de passe organisateur
+          </label>
+          <input
+            id="admin-password-input"
+            class="text-input"
+            type="password"
+            placeholder="Mot de passe défini dans Cloudflare (ADMIN_PASSWORD)"
+            required
+          />
+          <button type="submit" class="btn-primary">Accéder au panneau</button>
+          <div id="admin-login-error" class="feedback-msg error hidden"></div>
+        </form>
+      </section>
+
+      <!-- Tableau de bord Admin -->
+      <div id="admin-dashboard" class="hidden">
+        <section class="ac-card">
+          <span class="badge-pill badge-berry">🎲 Statut du tirage</span>
+          <p id="admin-status-text" style="font-weight: 800; font-size: 1.05rem; margin-top: 4px"></p>
+
+          <div class="admin-actions-bar">
+            <button type="button" id="run-draw-btn" class="btn-primary">
+              🎲 Lancer le tirage au sort aléatoire
+            </button>
+            <button type="button" id="reset-draw-btn" class="btn-secondary hidden">
+              🔄 Réinitialiser le tirage
+            </button>
+            <button type="button" id="refresh-btn" class="btn-secondary">
+              ↻ Actualiser
+            </button>
+          </div>
+
+          <div id="admin-feedback" class="feedback-msg hidden"></div>
+        </section>
+
+        <section class="ac-card">
+          <span class="badge-pill badge-gold" id="admin-count-badge">
+            👥 Participants (0)
+          </span>
+          <p style="margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-soft)">
+            Tu peux réinitialiser le code PIN d'un participant qui l'a oublié, ou
+            supprimer un doublon avant le tirage.
+          </p>
+          <ul id="admin-participants-list" class="admin-list"></ul>
+        </section>
+      </div>
+
+      <footer class="site-footer">
+        <a href="/">← Retour au site Secret Santa</a>
+      </footer>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secret Santa 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Neige douce -->
+    <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+    <!-- Collines enneigées décoratives -->
+    <svg
+      class="hills-bg"
+      viewBox="0 0 1440 160"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        fill="#dcefe4"
+        d="M0,96 C260,36 460,130 760,82 C1040,36 1240,115 1440,68 L1440,160 L0,160 Z"
+      />
+      <path
+        fill="#ffffff"
+        fill-opacity="0.88"
+        d="M0,122 C280,76 580,152 940,104 C1180,72 1320,120 1440,102 L1440,160 L0,160 Z"
+      />
+    </svg>
+
+    <main class="page-wrap">
+      <!-- Écran mot de passe optionnel (actif uniquement si SITE_PASSWORD est défini dans Cloudflare) -->
+      <section id="site-gate" class="gate-wrap hidden">
+        <div class="ac-card">
+          <span class="badge-pill badge-berry">🔒 Accès privé</span>
+          <h2 style="margin-top: 4px; text-align: center">Secret Santa 2026</h2>
+          <p
+            style="
+              text-align: center;
+              font-weight: 700;
+              color: var(--ink-soft);
+              margin-bottom: 18px;
+            "
+          >
+            Entre le mot de passe du groupe pour accéder au site.
+          </p>
+          <form id="site-gate-form">
+            <label class="field-label" for="site-password-input"
+              >Mot de passe</label
+            >
+            <input
+              id="site-password-input"
+              class="text-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Mot de passe..."
+              required
+            />
+            <button type="submit" class="btn-primary">Entrer</button>
+            <div id="site-gate-error" class="feedback-msg error hidden"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Contenu principal -->
+      <div id="main-app" class="hidden">
+        <!-- En-tête -->
+        <header class="hero">
+          <div class="hero-emblem">🎄 Édition Noël 2026 🎁</div>
+          <h1 id="event-title">Secret Santa 2026</h1>
+          <p class="hero-subtitle" id="event-subtitle"></p>
+          <div class="participant-pill" id="participant-count-pill">
+            ✨ Chargement...
+          </div>
+        </header>
+
+        <!-- Doubles comptes à rebours -->
+        <section class="countdowns-grid" aria-label="Comptes à rebours">
+          <div class="countdown-card">
+            <span class="badge-pill badge-berry">🎟️ Tirage au sort</span>
+            <p class="countdown-date-note" id="draw-date-label"></p>
+            <div id="draw-countdown-tiles" class="countdown-tiles">
+              <div class="countdown-tile">
+                <span class="countdown-num" id="draw-days">--</span>
+                <span class="countdown-lbl">Jours</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="countdown-num" id="draw-hours">--</span>
+                <span class="countdown-lbl">Heures</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="countdown-num" id="draw-mins">--</span>
+                <span class="countdown-lbl">Min</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="countdown-num" id="draw-secs">--</span>
+                <span class="countdown-lbl">Sec</span>
+              </div>
+            </div>
+            <div id="draw-done-banner" class="countdown-done-banner hidden">
+              🎉 Tirage effectué ! Connecte-toi ci-dessous pour découvrir ta
+              personne.
+            </div>
+          </div>
+
+          <div class="countdown-card">
+            <span class="badge-pill badge-pine">🎁 Échange des cadeaux</span>
+            <p class="countdown-date-note" id="exchange-date-label"></p>
+            <div id="exchange-countdown-tiles" class="countdown-tiles">
+              <div class="countdown-tile">
+                <span class="countdown-num" id="exch-days">--</span>
+                <span class="countdown-lbl">Jours</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="countdown-num" id="exch-hours">--</span>
+                <span class="countdown-lbl">Heures</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="countdown-num" id="exch-mins">--</span>
+                <span class="countdown-lbl">Min</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="countdown-num" id="exch-secs">--</span>
+                <span class="countdown-lbl">Sec</span>
+              </div>
+            </div>
+            <div id="exchange-done-banner" class="countdown-done-banner hidden">
+              🎄 C'est l'heure de l'échange des cadeaux ! Joyeux Noël !
+            </div>
+          </div>
+        </section>
+
+        <!-- Infos pratiques -->
+        <section class="ac-card" aria-label="Informations pratiques">
+          <span class="badge-pill badge-gold">📌 Infos pratiques</span>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">💰 Budget max</span>
+              <span class="info-value" id="info-budget"></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">📅 Date de l'échange</span>
+              <span class="info-value" id="info-exchange-date"></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">📍 Lieu</span>
+              <span class="info-value" id="info-location"></span>
+            </div>
+          </div>
+          <p class="info-rule" id="info-rule"></p>
+        </section>
+
+        <!-- Espace Inscription / Connexion + Clavier PIN -->
+        <section class="ac-card" aria-label="Inscription et connexion">
+          <span class="badge-pill badge-pine">🔑 Mon espace</span>
+
+          <!-- Vue Formulaire -->
+          <div id="auth-view">
+            <div class="mode-tabs" role="tablist">
+              <button
+                type="button"
+                id="tab-register"
+                class="mode-tab active"
+                role="tab"
+                aria-selected="true"
+              >
+                ✨ S'inscrire
+              </button>
+              <button
+                type="button"
+                id="tab-login"
+                class="mode-tab"
+                role="tab"
+                aria-selected="false"
+              >
+                🎁 Se connecter
+              </button>
+            </div>
+
+            <p id="closed-notice" class="mode-notice hidden">
+              Le tirage au sort est terminé ! Connecte-toi avec ton prénom et
+              ton code PIN pour découvrir à qui tu offres un cadeau.
+            </p>
+
+            <form id="auth-form" class="form-stack" autocomplete="off">
+              <label class="field-label" for="participant-name">
+                Ton prénom (ou prénom + initiale)
+              </label>
+              <input
+                id="participant-name"
+                class="text-input"
+                type="text"
+                maxlength="40"
+                placeholder="Ex : Camille ou Lucas M."
+                required
+              />
+
+              <div class="pin-header">
+                <span class="field-label" style="margin: 0"
+                  >Code PIN à 4 chiffres</span
+                >
+                <button
+                  type="button"
+                  id="pin-toggle-visibility"
+                  class="pin-toggle-btn"
+                >
+                  👁️ Afficher
+                </button>
+              </div>
+
+              <div
+                class="pin-pad-shell"
+                id="pin-pad-shell"
+                tabindex="0"
+                aria-label="Clavier numérique pour le code PIN à 4 chiffres"
+              >
+                <div class="pin-slots" id="pin-slots" aria-live="polite">
+                  <div class="pin-slot active"></div>
+                  <div class="pin-slot"></div>
+                  <div class="pin-slot"></div>
+                  <div class="pin-slot"></div>
+                </div>
+
+                <div class="keypad-grid" id="keypad-grid">
+                  <button type="button" class="keypad-btn" data-digit="1">1</button>
+                  <button type="button" class="keypad-btn" data-digit="2">2</button>
+                  <button type="button" class="keypad-btn" data-digit="3">3</button>
+                  <button type="button" class="keypad-btn" data-digit="4">4</button>
+                  <button type="button" class="keypad-btn" data-digit="5">5</button>
+                  <button type="button" class="keypad-btn" data-digit="6">6</button>
+                  <button type="button" class="keypad-btn" data-digit="7">7</button>
+                  <button type="button" class="keypad-btn" data-digit="8">8</button>
+                  <button type="button" class="keypad-btn" data-digit="9">9</button>
+                  <button
+                    type="button"
+                    class="keypad-btn keypad-action"
+                    data-action="clear"
+                  >
+                    Effacer
+                  </button>
+                  <button type="button" class="keypad-btn" data-digit="0">0</button>
+                  <button
+                    type="button"
+                    class="keypad-btn keypad-action"
+                    data-action="backspace"
+                    aria-label="Supprimer le dernier chiffre"
+                  >
+                    ⌫
+                  </button>
+                </div>
+
+                <p class="pin-hint" id="pin-hint">
+                  Choisis un code à 4 chiffres facile à retenir (clavier ou tactile).
+                </p>
+              </div>
+
+              <button type="submit" id="auth-submit-btn" class="btn-primary">
+                Valider mon inscription
+              </button>
+
+              <div id="auth-feedback" class="feedback-msg hidden"></div>
+            </form>
+          </div>
+
+          <!-- Vue Résultat après inscription ou connexion -->
+          <div id="result-view" class="result-panel hidden">
+            <h2 class="result-greeting" id="result-greeting"></h2>
+
+            <!-- Avant tirage -->
+            <div id="waiting-block" class="waiting-ticket hidden">
+              <div style="font-size: 2.3rem; margin-bottom: 6px">⏳🎄</div>
+              <p id="waiting-message"></p>
+              <p style="font-size: 0.9rem; color: var(--ink-soft)">
+                Garde bien ton code PIN de côté pour revenir voir le résultat !
+              </p>
+            </div>
+
+            <!-- Après tirage : cadeau interactif -->
+            <div id="reveal-block" class="gift-stage hidden">
+              <button
+                type="button"
+                id="open-gift-btn"
+                class="gift-box-btn"
+              >
+                <span class="gift-emoji">🎁</span>
+                <span
+                  style="
+                    font-family: 'Fredoka', sans-serif;
+                    font-size: 1.15rem;
+                    font-weight: 600;
+                  "
+                >
+                  Clique pour ouvrir ton tirage !
+                </span>
+              </button>
+
+              <div id="reveal-card" class="reveal-card hidden">
+                <div class="reveal-label">✨ Tu offres un cadeau à ✨</div>
+                <div class="reveal-name" id="reveal-recipient-name"></div>
+                <p class="reveal-meta" id="reveal-reminder"></p>
+              </div>
+            </div>
+
+            <button type="button" id="logout-btn" class="btn-secondary">
+              ← Retour
+            </button>
+          </div>
+        </section>
+
+        <!-- Section partagée : Idées cadeaux -->
+        <section class="ac-card" aria-label="Idées cadeaux">
+          <span class="badge-pill badge-berry">💡 Idées cadeaux & sites</span>
+          <p class="ideas-intro">
+            En manque d'inspiration ? Voici quelques pistes et boutiques sympas
+            pour trouver un super cadeau dans le budget.
+          </p>
+          <div class="ideas-grid" id="ideas-grid"></div>
+        </section>
+
+        <footer class="site-footer">
+          <a href="/admin">Espace organisateur</a>
+        </footer>
+      </div>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,893 @@
+/* =========================================================
+   Secret Santa 2026 — Cozy Animal Crossing–Esque Christmas
+   ========================================================= */
+
+:root {
+  --sky-top: #cfe9f5;
+  --sky-mid: #e8f5fa;
+  --sky-bottom: #f4faf5;
+
+  --cream: #fffdf5;
+  --cream-soft: #faf3e1;
+  --cream-inset: #f4ead2;
+
+  --border-wood: #dec8a4;
+  --shadow-wood: #ccb289;
+  --ink: #4b382a;
+  --ink-soft: #7b6451;
+
+  --pine: #4d9070;
+  --pine-dark: #387256;
+  --pine-light: #e3f4ea;
+
+  --berry: #de5d5d;
+  --berry-dark: #bd4444;
+  --berry-light: #fdeaea;
+
+  --gold: #f2be49;
+  --gold-dark: #d19b28;
+  --gold-light: #fff6dc;
+
+  --radius-card: 28px;
+  --radius-pill: 999px;
+  --radius-tile: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Nunito", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-bottom) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+button,
+.badge-pill,
+.countdown-num,
+.keypad-btn {
+  font-family: "Fredoka", "Nunito", sans-serif;
+}
+
+/* --- Subtle Falling Snow --- */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--drift, 24px), 105vh, 0);
+    opacity: 0;
+  }
+}
+
+/* --- Page Layout --- */
+.page-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 26px 18px 80px;
+}
+
+/* --- Hero Header --- */
+.hero {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.hero-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--cream);
+  border: 3px solid var(--border-wood);
+  box-shadow: 0 5px 0 var(--shadow-wood);
+  border-radius: var(--radius-pill);
+  padding: 7px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pine-dark);
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85);
+}
+
+.hero-subtitle {
+  margin: 6px 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.participant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pine);
+  color: #fff;
+  border: 3px solid var(--pine-dark);
+  box-shadow: 0 4px 0 var(--pine-dark);
+  border-radius: var(--radius-pill);
+  padding: 7px 18px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+/* --- Dialogue-Style Cards (Animal Crossing feel) --- */
+.ac-card {
+  position: relative;
+  background: var(--cream);
+  border: 3.5px solid var(--border-wood);
+  border-radius: var(--radius-card);
+  box-shadow: 0 7px 0 var(--shadow-wood), 0 14px 28px rgba(75, 56, 42, 0.08);
+  padding: 30px 24px 24px;
+  margin-bottom: 28px;
+}
+
+.badge-pill {
+  position: absolute;
+  top: -18px;
+  left: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.01em;
+  transform: rotate(-1.2deg);
+}
+
+.badge-pine {
+  background: var(--pine);
+  border: 3px solid var(--pine-dark);
+  box-shadow: 0 3px 0 var(--pine-dark);
+}
+
+.badge-berry {
+  background: var(--berry);
+  border: 3px solid var(--berry-dark);
+  box-shadow: 0 3px 0 var(--berry-dark);
+}
+
+.badge-gold {
+  background: var(--gold);
+  color: var(--ink);
+  border: 3px solid var(--gold-dark);
+  box-shadow: 0 3px 0 var(--gold-dark);
+}
+
+/* --- Dual Countdowns --- */
+.countdowns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.countdown-card {
+  position: relative;
+  background: var(--cream);
+  border: 3.5px solid var(--border-wood);
+  border-radius: var(--radius-card);
+  box-shadow: 0 7px 0 var(--shadow-wood), 0 12px 24px rgba(75, 56, 42, 0.07);
+  padding: 28px 18px 20px;
+  text-align: center;
+}
+
+.countdown-date-note {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.countdown-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.countdown-tile {
+  background: var(--cream-soft);
+  border: 2.5px solid var(--border-wood);
+  border-radius: 16px;
+  padding: 10px 4px 8px;
+}
+
+.countdown-num {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.countdown-lbl {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.countdown-done-banner {
+  background: var(--pine-light);
+  border: 2.5px dashed var(--pine);
+  border-radius: 18px;
+  padding: 14px 12px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--pine-dark);
+}
+
+/* --- Infos Pratiques --- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  background: var(--cream-soft);
+  border: 2.5px solid var(--border-wood);
+  border-radius: 20px;
+  padding: 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.info-value {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.info-rule {
+  margin: 14px 0 0;
+  background: var(--gold-light);
+  border: 2px dashed var(--gold-dark);
+  border-radius: 16px;
+  padding: 11px 14px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* --- Tabs (S'inscrire / Se connecter) --- */
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: var(--cream-inset);
+  border: 2.5px solid var(--border-wood);
+  border-radius: 22px;
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 11px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.mode-tab.active {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--shadow-wood);
+}
+
+.mode-tab:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mode-notice {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--berry-light);
+  border: 2px solid #f0b5b5;
+  color: var(--berry-dark);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+/* --- Form & Cute NookPhone PIN Keypad --- */
+.form-stack {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.field-label {
+  display: block;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.text-input {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: "Nunito", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--border-wood);
+  border-radius: 18px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  margin-bottom: 18px;
+}
+
+.text-input:focus {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 4px rgba(77, 144, 112, 0.18);
+}
+
+.pin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pin-toggle-btn {
+  background: var(--cream-soft);
+  border: 2px solid var(--border-wood);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.pin-toggle-btn:hover {
+  color: var(--ink);
+  border-color: var(--shadow-wood);
+}
+
+.pin-pad-shell {
+  background: var(--cream-soft);
+  border: 3px solid var(--border-wood);
+  border-radius: 24px;
+  padding: 16px 16px 18px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.7);
+  margin-bottom: 18px;
+}
+
+.pin-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pin-slot {
+  height: 56px;
+  background: #fff;
+  border: 3px solid var(--border-wood);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--pine-dark);
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, background 0.15s ease;
+}
+
+.pin-slot.filled {
+  background: var(--pine-light);
+  border-color: var(--pine);
+  transform: scale(1.04);
+}
+
+.pin-slot.active {
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 0 3px rgba(242, 190, 73, 0.25);
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.keypad-btn {
+  height: 52px;
+  border-radius: 18px;
+  border: 2.5px solid var(--border-wood);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 600;
+  box-shadow: 0 4px 0 var(--shadow-wood);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+}
+
+.keypad-btn:hover {
+  background: #fffcf4;
+}
+
+.keypad-btn:active,
+.keypad-btn.pressed {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--shadow-wood);
+}
+
+.keypad-btn.keypad-action {
+  background: var(--cream-inset);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.pin-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* --- Primary & Secondary Buttons --- */
+.btn-primary {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 20px;
+  border: 3px solid var(--pine-dark);
+  background: var(--pine);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  box-shadow: 0 5px 0 var(--pine-dark);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--pine-dark);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-berry {
+  background: var(--berry);
+  border-color: var(--berry-dark);
+  box-shadow: 0 5px 0 var(--berry-dark);
+}
+
+.btn-berry:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--berry-dark);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  border: 2.5px solid var(--border-wood);
+  background: var(--cream-soft);
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 600;
+  box-shadow: 0 3px 0 var(--shadow-wood);
+  cursor: pointer;
+}
+
+.btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--shadow-wood);
+}
+
+.feedback-msg {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.feedback-msg.error {
+  background: var(--berry-light);
+  border: 2px solid #f0b5b5;
+  color: var(--berry-dark);
+}
+
+.feedback-msg.success {
+  background: var(--pine-light);
+  border: 2px solid #a5d6be;
+  color: var(--pine-dark);
+}
+
+/* --- Result / Gift Reveal Panel --- */
+.result-panel {
+  text-align: center;
+  padding: 8px 6px 4px;
+}
+
+.result-greeting {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
+  margin: 0 0 10px;
+}
+
+.waiting-ticket {
+  background: var(--gold-light);
+  border: 3px dashed var(--gold-dark);
+  border-radius: 22px;
+  padding: 20px 18px;
+  margin: 14px auto 20px;
+  max-width: 460px;
+}
+
+.waiting-ticket p {
+  margin: 6px 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Interactive Gift Box */
+.gift-stage {
+  margin: 18px auto 22px;
+  max-width: 440px;
+}
+
+.gift-box-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--cream-soft);
+  border: 3px dashed var(--berry);
+  border-radius: 26px;
+  padding: 24px 32px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform 0.15s ease;
+}
+
+.gift-box-btn:hover {
+  transform: scale(1.03);
+}
+
+.gift-emoji {
+  font-size: 4rem;
+  line-height: 1;
+  display: inline-block;
+  animation: giftWiggle 2s ease-in-out infinite;
+}
+
+@keyframes giftWiggle {
+  0%, 75%, 100% { transform: rotate(0deg); }
+  80% { transform: rotate(-7deg) scale(1.05); }
+  85% { transform: rotate(7deg) scale(1.05); }
+  90% { transform: rotate(-4deg); }
+  95% { transform: rotate(4deg); }
+}
+
+.reveal-card {
+  background: linear-gradient(180deg, #fffdf5 0%, #fff4db 100%);
+  border: 3.5px solid var(--gold-dark);
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-shadow: 0 6px 0 var(--gold-dark);
+  animation: popReveal 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.reveal-label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.reveal-name {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.85rem, 6vw, 2.5rem);
+  font-weight: 700;
+  color: var(--berry-dark);
+  margin: 8px 0 14px;
+}
+
+.reveal-meta {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* --- Shared Gift Ideas Grid --- */
+.ideas-intro {
+  margin: 0 0 16px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.idea-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--cream-soft);
+  border: 2.5px solid var(--border-wood);
+  border-radius: 20px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+a.idea-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--shadow-wood);
+}
+
+.idea-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.idea-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.idea-title {
+  margin: 0;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.idea-desc {
+  margin: 2px 0 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.idea-link-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  background: var(--cream);
+  border: 2px solid var(--border-wood);
+  border-radius: var(--radius-pill);
+  padding: 3px 11px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pine-dark);
+}
+
+/* --- Site Password Gate --- */
+.gate-wrap {
+  max-width: 460px;
+  margin: 60px auto;
+}
+
+/* --- Footer --- */
+.site-footer {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.site-footer a {
+  color: var(--pine-dark);
+  text-decoration: none;
+  border-bottom: 2px dotted var(--pine);
+}
+
+/* --- Admin Table / List --- */
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--cream-soft);
+  border: 2.5px solid var(--border-wood);
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+
+.admin-row-name {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.admin-row-meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-mini {
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border-wood);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-mini.danger {
+  border-color: #eab0b0;
+  background: var(--berry-light);
+  color: var(--berry-dark);
+}
+
+.admin-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.admin-actions-bar .btn-primary {
+  width: auto;
+  flex: 1;
+  min-width: 220px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Decorative Snowy Hills at bottom --- */
+.hills-bg {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+/* --- Responsive --- */
+@media (max-width: 680px) {
+  .countdowns-grid,
+  .info-grid,
+  .ideas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-card {
+    padding: 28px 18px 20px;
+  }
+
+  .page-wrap {
+    padding: 20px 14px 70px;
+  }
+}
