@@ -511,4 +511,3 @@
   renderPinSlots();
   loadStatus();
 })();
-console.log("ADMIN_PASSWORD défini ?",process.env.ADMIN_PASSWORD,  Boolean(process.env.ADMIN_PASSWORD), "longueur:", process.env.ADMIN_PASSWORD?.length);

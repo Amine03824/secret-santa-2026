@@ -15,7 +15,7 @@ window.EVENT_CONFIG = {
   exchangeDateLabel: "23 décembre 2026 à 15h00",
 
   // Infos pratiques
-  maxBudget: "16 € maximum",
+  maxBudget: "16 € MAXIMUM!",
   location: "Locaux de Simplon",
   extraRule:
     "Inscris-toi avant le tirage avec ton prénom et un code PIN à 4 chiffres que tu retiendras facilement.",
